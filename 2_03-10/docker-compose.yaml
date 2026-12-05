@@ -1,0 +1,15 @@
+services:
+  backend:
+    build: ../example-app/backend
+    ports:
+      - "8080:8080"
+    environment:
+      - REQUEST_ORIGIN=http://localhost:5001
+
+  frontend:
+    build:
+      context: ../example-app/frontend
+      args:
+        REACT_APP_BACKEND_URL: http://localhost:8080
+    ports:
+      - "5001:5001"
